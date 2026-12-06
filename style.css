@@ -1,0 +1,1129 @@
+/* style.css — стили сайта SoundVoice */
+/* Подключается в index.html: <link rel="stylesheet" href="style.css"> */
+
+/* ── Глобальный сброс ── */
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: #101d35;
+      color-scheme: dark;
+      font-family: "LXGW WenKai Mono TC", "Pangolin", monospace;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Переменные и общие стили ── */
+    .sv {
+      --sv-bg: #101d35;
+      --sv-gold: #ffe8ac;
+      --sv-cream: #f8ebdd;
+      --sv-ink: #0f1b2f;
+      --sv-pad: clamp(16px, 3vw, 43px);
+      position: relative;
+      overflow: hidden;
+      background: var(--sv-bg);
+      color: #fff;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .sv *, .sv *::before, .sv *::after { box-sizing: border-box; }
+    .sv img { display: block; max-width: 100%; }
+    .sv a { color: inherit; text-decoration: none; }
+    .sv h1, .sv h2, .sv p { margin: 0; }
+    .sv section { position: relative; z-index: 1; }
+
+    /* ── Фоновые украшения ── */
+    .sv-bg {
+      position: absolute;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+    .sv-bg--bird-1 { top: clamp(900px, 90vw, 1420px); left: 0; width: min(535px, 60vw); }
+    .sv-bg--fon    { top: clamp(1400px, 135vw, 2079px); left: 0; width: 100%; max-width: 1440px; }
+    .sv-bg--bird-2 { bottom: 0; right: -4%; width: min(936px, 90vw); opacity: 0.7; }
+
+    /* ── Типографика ── */
+    .sv-title {
+      font-family: "Caveat", cursive;
+      font-weight: 700;
+      font-size: clamp(30px, 4vw, 40px);
+      text-transform: uppercase;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Hero ── */
+    .sv-hero {
+      position: relative;
+      /* Главный экран на всю высоту окна браузера */
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      padding: 0 var(--sv-pad) 40px;
+      isolation: isolate;
+    }
+    .sv-hero__img {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 1;
+    }
+    .sv-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(16,29,53,0.4) 0%, rgba(16,29,53,0.1) 50%, rgba(16,29,53,0.9) 100%);
+    }
+    .sv-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px 0;
+      font-family: "Pangolin", sans-serif;
+      font-weight: 400;
+      font-size: clamp(14px, 1.4vw, 20px);
+    }
+    .sv-nav__logo {
+      font-family: "Caveat Brush", cursive;
+      font-size: clamp(20px, 2vw, 28px);
+      color: #fff;
+    }
+    .sv-nav__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: clamp(8px, 1.5vw, 24px);
+    }
+    .sv-nav__links a:hover { color: var(--sv-gold); }
+
+    .sv-hero__body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    /* ── SoundVoice brand ── */
+    .soundvoice {
+      width: 100%;
+      max-width: 1027px;
+      min-height: 262px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .soundvoice_span {
+      color: rgba(255, 232, 172, 0.95);
+      font-family: "Caveat Brush", cursive;
+      font-weight: 400;
+      font-size: clamp(60px, 14.6vw, 150px);
+      line-height: 1;
+      word-wrap: break-word;
+      -webkit-text-stroke: 0.5px rgba(113, 112, 109, 0.95);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .sv-hero__tagline {
+      font-size: clamp(16px, 1.7vw, 24px);
+      color: #fffefe;
+      max-width: 14em;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    /* ── Кнопки ── */
+    .sv-btn {
+      position: relative;
+      z-index: 1; /* выше градиента хиро (z-index: -1): заливка перестаёт затемняться */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 83px;
+      padding: 12px 24px;
+      border: 1px solid #fff;
+      border-radius: 10px;
+      color: #0d192c;
+      font-family: "LXGW WenKai Mono TC", monospace;
+      font-weight: 500;
+      font-size: clamp(16px, 1.7vw, 24px);
+      text-align: center;
+      cursor: pointer;
+      background: transparent;
+    }
+    .sv-btn::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      z-index: -1;
+      border-radius: 10px;
+      background: var(--sv-gold);
+      transition: filter 0.2s;
+    }
+    .sv-btn:hover::before { filter: brightness(1.06); }
+
+    .sv-btn-wrap { padding: 20px var(--sv-pad); }
+    .sv-hero .sv-btn { margin-top: auto; }
+
+    /* ── Бегущая строка ── */
+    .sv-ticker {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 40px;
+      padding: 16px var(--sv-pad);
+      background: transparent;      /* убрали жёлтую заливку */
+      border-block: 1px solid #fff;
+      color: var(--sv-gold);        /* жёлтый текст */
+      font-weight: 400;
+      font-size: clamp(16px, 1.7vw, 24px);  /* шрифт немного крупнее */
+    }
+    .sv-ticker span { display: inline-flex; align-items: center; gap: 4px; }
+    .sv-ticker img { width: 34px; height: 34px; }
+
+    /* ── Goals ── */
+    .sv-goals { padding: clamp(48px, 8vw, 110px) var(--sv-pad) 0; }
+    .sv-goals .sv-title {
+      text-align: left;
+      max-width: 10.9em;
+      margin-left: clamp(0px, 5vw, 65px);
+    }
+    .sv-cards {
+      display: flex;
+      gap: 0;
+      margin-top: 40px;
+      padding-bottom: 8px;
+      padding-right: 8px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .sv-cards::-webkit-scrollbar { display: none; }
+    .sv-card {
+      position: relative;
+      flex: 0 0 min(502px, 86vw);   /* ширина: было 402px */
+      height: 442px;                /* высота: было 342px */
+      margin-right: -180px;         /* наложение меньше — карточки просторнее */
+      border: 1px solid #fff;
+      border-radius: 30px;
+      overflow: hidden;
+      background: #17284a;
+      scroll-snap-align: start;
+      transition: transform 0.3s ease;
+}
+    .sv-card:hover, .sv-card:focus-within { z-index: 2; transform: translateY(-5px); }
+    .sv-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.6;
+    }
+    .sv-card__num {
+      position: absolute;
+      top: 11px;
+      left: 31px;
+      font-family: "Slackside One", cursive;
+      font-weight: 400;
+      font-size: 32px;
+      color: var(--sv-gold);
+    }
+    .sv-card__text {
+      position: absolute;
+      left: 31px;
+      right: 31px;
+      bottom: 22px;
+      font-size: clamp(18px, 1.7vw, 24px);
+    }
+    @media (max-width: 800px) { .sv-card { margin-right: 16px; } }
+
+    /* ── Style ── */
+    .sv-style {
+      padding: clamp(48px, 7vw, 100px) var(--sv-pad) 40px;
+      text-align: center;
+    }
+    .sv-style p {
+      max-width: 640px;
+      margin: 24px auto 0;
+      font-size: clamp(16px, 1.7vw, 24px);
+    }
+
+        /* ── Advantages: караоке ── */
+    .sv-adv {
+      padding: clamp(60px, 9vw, 130px) var(--sv-pad) 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .sv-adv .sv-title { max-width: 8em; }
+    .sv-adv__box {
+      position: relative;
+      width: min(514px, 100%);
+      margin-top: 40px;
+      padding: 26px 28px 210px;
+      border-radius: 30px;
+      background: rgba(12, 29, 50, 0.66);
+      text-align: center;
+      font-size: clamp(16px, 1.7vw, 24px);
+    }
+    .sv-line {
+      margin: 12px 0;
+      border-radius: 14px;
+      font-size: clamp(16px, 1.7vw, 22px);
+      line-height: 1.35;
+      opacity: .22;
+      transition: opacity .45s ease, transform .6s cubic-bezier(.4, 0, .2, 1);
+    }
+    .sv-line.is-active {
+      opacity: 1;
+      /* рамка только вокруг строки, которая звучит сейчас */
+      outline: 2px solid #fffafa;
+      outline-offset: 10px;
+    }
+    .sv-line.is-passed { opacity: .1; }
+    .sv-line.is-after { transform: translateY(var(--pl-shift, 140px)); }
+    .sv-line .sv-w { opacity: .35; transition: opacity .25s ease, color .25s ease; }
+    .sv-line.is-active .sv-w.is-lit { opacity: 1; color: #fff; }
+    .sv-adv.is-playing .sv-line.is-active .sv-w.is-lit { color: var(--sv-gold); }
+
+    /* ── Player: по центру, едет за активной строкой ── */
+    .sv-player {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(420px, calc(100% - 56px));
+      top: 0;
+      transition: top .6s cubic-bezier(.4, 0, .2, 1);
+    }
+    .sv-player__bar-wrap { position: relative; height: 20px; cursor: pointer; touch-action: none; }
+    .sv-player__bar {
+      position: absolute; top: 8px; left: 0; right: 0;
+      height: 4px; border-radius: 10px;
+      background: rgba(255, 255, 255, .35);
+      overflow: hidden;
+    }
+    .sv-player__bar-fill { width: 0; height: 100%; border-radius: 10px; background: #fff; }
+    .sv-player__knob {
+      position: absolute; top: 3px; left: 0;
+      width: 14px; height: 14px; margin-left: -7px;
+      border-radius: 50%; background: #fff;
+      pointer-events: none;
+    }
+    .sv-player__btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 14px auto 0;
+      width: 76px; height: 76px;
+      border-radius: 50%;
+      background: #f2efe6;
+      border: none; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+    }
+    .sv-player__icon-play {
+      display: block;
+      width: 0; height: 0;
+      margin-left: 6px; /* оптическая компенсация: у треугольника центр правее геометрического */
+      border-left: 22px solid #0d192c;
+      border-top: 13px solid transparent;
+      border-bottom: 13px solid transparent;
+    }
+    .sv-player__btn i { display: none; width: 7px; height: 26px; border-radius: 3px; background: #0d192c; }
+    .sv-player.is-playing .sv-player__icon-play { display: none; }
+    .sv-player.is-playing .sv-player__btn i { display: inline-block; margin: 0 4px; }
+
+/* ── Teacher ── */
+    .sv-teacher { padding: 60px var(--sv-pad) 40px; }
+    .sv-teacher__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin: 32px auto 0;
+      max-width: 1340px;
+    }
+    .sv-panel {
+      position: relative;
+      min-height: 555px;
+      padding: 26px;
+      border-radius: 30px;
+      background: var(--sv-cream);
+      color: #000;
+      font-family: "Caveat", cursive;
+      font-weight: 700;
+    }
+    .sv-panel__photo { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
+    .sv-panel__icon-big { width: clamp(70px, 8vw, 117px); }
+    .sv-panel__photo img.sv-photo {
+      flex: 1 1 260px;
+      width: 100%;
+      max-width: 402px;
+      margin-left: auto;
+      aspect-ratio: 53 / 41;
+      object-fit: cover;
+      border-radius: 30px;
+    }
+    .sv-panel__name {
+      position: absolute;
+      left: 40px;
+      bottom: 40px;
+      right: 40px;
+      font-size: 48px;
+      color: #0e1a30;
+    }
+    .sv-panel__name small {
+      display: block;
+      margin-top: 12px;
+      font-size: clamp(24px, 2.8vw, 40px);
+    }
+    .sv-panel__smile {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      width: clamp(70px, 12vw, 160px);
+    }
+
+    .sv-panel--list {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+      padding: 40px;
+      font-size: clamp(26px, 2.8vw, 40px);
+    }
+    .sv-panel--list ul {
+      list-style: none;
+      margin: 90px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 28px;
+    }
+    .sv-panel--list li { display: flex; align-items: center; gap: 12px; }
+    .sv-panel--list img { width: 54px; height: 50px; flex: none; }
+    .sv-panel--list .sv-panel__smile { top: 20px; right: 24px; }
+    @media (max-width: 900px) {
+      .sv-teacher__grid { grid-template-columns: 1fr; }
+      .sv-panel { min-height: 0; }
+      .sv-panel__photo { padding-bottom: 130px; }
+    }
+
+    /* ── Videos ── */
+    .sv-videos { padding: 60px var(--sv-pad) 0; min-height: clamp(400px, 60vw, 850px); }
+
+    /* ── First lesson ── */
+    .sv-first { padding: 60px var(--sv-pad) 40px; }
+    .sv-first__grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 4vw, 57px);
+      margin: 40px auto 0;
+      max-width: 1291px;
+    }
+    .sv-step {
+      position: relative;
+      min-height: 284px;
+      padding: 20px;
+      border: 1px solid #fff;
+      border-radius: 30px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: rgba(12, 29, 50, 0.4);
+      font-size: clamp(16px, 1.6vw, 24px);
+    }
+    .sv-step__num { font-family: "Slackside One", cursive; font-weight: 400; font-size: 32px; }
+    .sv-step--cream { background: var(--sv-cream); color: var(--sv-ink); }
+    .sv-step > * { position: relative; }
+    .sv-step--img > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.6;
+    }
+    @media (max-width: 800px) { .sv-first__grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .sv-first__grid { grid-template-columns: 1fr; } }
+
+    /* ── Reviews ── */
+    .sv-reviews { padding: 60px var(--sv-pad) 40px; }
+    .sv-reviews__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 33px;
+      margin: 40px auto 0;
+      max-width: 1336px;
+    }
+    .sv-review {
+      position: relative;
+      min-height: 284px;
+      padding: 26px 24px 20px;
+      border: 1px solid #fff;
+      border-radius: 30px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: clamp(17px, 1.6vw, 24px);
+    }
+    .sv-review > * { position: relative; }
+    .sv-review--cream { background: var(--sv-cream); color: #000; }
+    .sv-review--img > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.3;
+    }
+    .sv-review__name {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 32px;
+    }
+    .sv-review--cream .sv-review__name { color: var(--sv-ink); }
+    .sv-review__name img { width: 57px; height: 57px; }
+
+    /* ── Prices ── */
+    .sv-prices { padding: 60px var(--sv-pad) 40px; }
+    .sv-prices__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+      gap: 24px;
+      margin: 40px auto 0;
+      max-width: 1340px;
+    }
+    .sv-price-card {
+      position: relative;
+      padding: 40px clamp(20px, 3.5vw, 50px);
+      border-radius: 30px;
+      font-size: clamp(18px, 2vw, 30px);
+    }
+    .sv-price-card--dark { border: 1px solid #fff; background: rgba(12, 29, 50, 0.6); color: #fff; }
+    .sv-price-card--cream { background: var(--sv-cream); color: var(--sv-ink); }
+    .sv-price-card__title {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 40px;
+      font-family: "Caveat", cursive;
+      font-size: 36px;
+      text-transform: uppercase;
+      color: #0e1b30;
+    }
+    .sv-price-card__title svg {
+      position: absolute;
+      left: 0; right: 0; bottom: -6px;
+      width: 100%; height: 8px;
+    }
+    .sv-price-card__icon { position: absolute; top: 46px; right: 40px; width: 75px; }
+    .sv-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;   /* было «6 px» с пробелом — браузер это игнорировал */
+      margin-top: 21px;
+    }
+
+    /* цены в кремовой карточке — чуть дальше центра, а не у правого края */
+    .sv-price-card--cream .sv-price-row {
+      max-width: 80%;
+    }
+    .sv-pill {
+      min-width: 171px;
+      padding: 11px 16px;
+      border-radius: 30px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .sv-pill--dark { background: #0e1b30; color: #fff; }
+    .sv-pill--cream { background: var(--sv-cream); color: var(--sv-ink); }
+    .sv-price-card--dark .sv-price-card__title { color: #fff; font-size: 32px; margin-bottom: 40px; }
+    .sv-price-card--dark .sv-price-card__title svg path { stroke: #dbb54c; }
+    .sv-price-card__bird { width: 57px; margin-top: 24px; }
+    @media (max-width: 900px) { .sv-prices__grid { grid-template-columns: 1fr; } }
+    .sv-prices .sv-btn-wrap { margin-top: 40px; padding: 0; max-width: 1362px; margin-inline: auto; }
+
+    /* ── Contacts + footer ── */
+    .sv-contacts { padding: 120px var(--sv-pad) 40px; text-align: center; }
+    .sv-contacts__links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px clamp(20px, 3.5vw, 48px);
+      font-family: "Caveat Brush", cursive;
+      font-weight: 400;
+      font-size: clamp(28px, 3.3vw, 48px);
+      color: var(--sv-gold);
+    }
+    .sv-contacts__links a:hover { color: #fff; }
+    .sv-contacts__info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 24px;
+      margin-top: 28px;
+      font-family: "Pangolin", sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      color: #fff;
+    }
+    .sv-footer {
+      position: relative;
+      z-index: 1;
+      margin-top: 40px;
+      background: rgba(0, 0, 0, 0.38);
+      font-family: "Pangolin", sans-serif;
+      font-weight: 400;
+    }
+    .sv-footer__logo {
+      padding: 20px 0 16px;
+      text-align: center;
+      font-family: "Caveat Brush", cursive;
+      font-size: 36px;
+      color: rgba(255, 255, 255, 0.97);
+    }
+    .sv-footer__nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 24px;
+      padding: 16px var(--sv-pad);
+      border-block: 1px solid #b7b3b3;
+      font-size: 20px;
+    }
+    .sv-footer__bottom {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 24px;
+      padding: 12px var(--sv-pad);
+      border-top: 1px solid #b7b3b3;
+      font-size: clamp(14px, 1.7vw, 24px);
+      color: #8e8c8c;
+      text-align: center;
+    }
+    .sv-footer__project { font-family: "Caveat Brush", cursive; font-size: 20px; color: #817c7c; }
+    @media (min-width: 1000px) { .sv-footer__project { position: absolute; left: 12px; } }
+
+/* ===== Обучающие видео ===== */
+.sv-videos__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: center;
+  padding: 40px 5%;
+}
+
+.sv-video {
+  flex: 1 1 360px;
+  max-width: 560px;
+}
+
+.sv-video__player {
+  width: 100%;
+  aspect-ratio: 10 / 19;
+  border-radius: 24px;
+  object-fit: cover;
+  background: #101d35;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
+  outline: none;
+}
+
+/* ===== Плавное появление секций при прокрутке ===== */
+.sv-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.sv-reveal.sv-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Плавная прокрутка по якорям меню */
+html {
+  scroll-behavior: smooth;
+}
+
+.sv-video__hint {
+  margin-top: 10px;
+  font-size: 14px;
+  opacity: .7;
+}
+
+.sv footer {
+  margin-inline: calc(-1 * var(--sv-pad));
+}
+
+/* ── Модальное окно записи ── */
+.sv-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(10, 18, 34, 0.85);
+  backdrop-filter: blur(6px);       /* лёгкое размытие страницы позади окна */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.sv-modal.is-open { opacity: 1; visibility: visible; }
+
+.sv-modal__card {
+  position: relative;
+  width: min(440px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 32px 28px 28px;
+  border-radius: 30px;
+  background: #a7b3cc;              /* конкретный цвет вместо var(--sv-cream) — надёжнее и точно непрозрачный */
+  color: #0f1b2f;
+  font-weight: 400;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);  /* глубокая тень отделяет карточку от страницы */
+  transform: translateY(16px);
+  transition: transform 0.25s ease;
+}
+.sv-modal.is-open .sv-modal__card { transform: translateY(0); }
+
+.sv-modal__title {
+  margin: 0 0 20px;
+  font-family: "Caveat", cursive;
+  font-size: 34px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.sv-modal__form { display: grid; gap: 14px; }
+.sv-modal__form label {
+  display: grid;
+  gap: 6px;
+  font-size: 16px;
+}
+.sv-modal__form input,
+.sv-modal__form textarea {
+  padding: 12px 14px;
+  border: 1px solid #0f1b2f;
+  border-radius: 12px;
+  background: #06060c;
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+  resize: vertical;
+}
+.sv-modal__form input:focus,
+.sv-modal__form textarea:focus { outline: 2px solid var(--sv-gold); }
+
+.sv-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #0f1b2f;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+.sv-modal__close:hover { background: rgba(15, 27, 47, 0.1); }
+
+.sv-modal__done {
+  margin: 24px 0 8px;
+  text-align: center;
+  font-size: 20px;
+}
+
+.sv-modal__form input,
+.sv-modal__form textarea {
+  padding: 12px 14px;
+  border: 2px solid #0f1b2f;
+  border-radius: 12px;
+  background: #ffffff;
+  font: inherit;
+  font-size: 16px;
+  color: #0e1b30;
+  resize: vertical;
+  box-shadow: 0 3px 8px rgba(15, 27, 47, 0.15);
+}
+
+/* ── Автозаполнение браузера: чёрный текст на белом фоне ── */
+.sv-modal__form input:-webkit-autofill,
+.sv-modal__form input:-webkit-autofill:hover,
+.sv-modal__form input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #000;               /* сам текст — чёрный */
+  -webkit-box-shadow: 0 0 0 1000px #fff inset; /* закрашивает голубой фон изнутри */
+  caret-color: #000;                           /* курсор ввода тоже чёрный */
+  transition: background-color 9999s ease-out; /* не даёт браузеру вернуть свой фон */
+}
+
+/* ── Выбор абонемента в модалке ── */
+.sv-plan { display: grid; gap: 10px; }
+.sv-plan__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 2px solid #0f1b2f;
+  border-radius: 14px;
+  background: #fff;
+  cursor: pointer;
+}
+.sv-plan__item:hover { box-shadow: 0 3px 10px rgba(15, 27, 47, 0.18); }
+.sv-plan__item input { accent-color: #0f1b2f; width: 18px; height: 18px; }
+
+
+/* ── Скрытые формы модалки ── */
+.sv-modal__form[hidden] { display: none; }
+
+/* ── Кнопка «наверх» ── */
+.sv-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 50;
+  width: 52px;
+  height: 52px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: var(--sv-gold);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity .3s ease, transform .3s ease, visibility .3s, filter .2s;
+}
+.sv-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.sv-to-top:hover { filter: brightness(1.06); }
+@media (max-width: 600px) {
+  .sv-to-top { right: 14px; bottom: 18px; }
+}
+
+
+/* ── Бегущая строка (движется) ── */
+.sv-ticker {
+  overflow: hidden;
+  padding: 16px 0;
+  border-block: 1px solid #fff;
+  color: var(--sv-gold);
+  font-weight: 400;
+  font-size: clamp(16px, 1.7vw, 24px);
+}
+.sv-ticker__track {
+  display: flex;
+  width: max-content;                 /* трек шире экрана — фразы не переносятся */
+  animation: sv-ticker-scroll 30s linear infinite;
+}
+.sv-ticker__track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 40px;                 /* отступ вместо gap — важен для бесшовного стыка */
+  white-space: nowrap;
+}
+.sv-ticker__track img { width: 34px; height: 34px; flex: none; }
+
+@keyframes sv-ticker-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); } /* сдвиг ровно на полтрека = один набор фраз */
+}
+
+.sv-ticker:hover .sv-ticker__track { animation-play-state: paused; } /* пауза при наведении */
+@media (prefers-reduced-motion: reduce) { .sv-ticker__track { animation: none; } }
+
+/* ── Шумовая текстура поверх страницы ── */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 999;              /* выше контента, но pointer-events не мешает кликам */
+  pointer-events: none;
+  background: url("noise.svg") repeat;
+  background-size: 256px;    /* размер пятна зерна: больше — крупнее зерно */
+  opacity: 0.08;             /* интенсивность: 0.03 — едва заметно, 0.12 — явно */
+}
+
+/* ── Фильтр цен ── */
+.sv-filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 24px auto 0;
+  max-width: 1340px;
+}
+.sv-filter__chip {
+  padding: 10px 20px;
+  border: 1px solid #fff;
+  border-radius: 30px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.sv-filter__chip:hover { background: rgba(255, 232, 172, .25); }
+.sv-filter__chip.is-active { background: var(--sv-gold); border-color: var(--sv-gold); color: #0d192c; }
+
+/* ── Итог по абонементу ── */
+.sv-plan__total {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #0f1b2f;
+  color: #fff;
+  text-align: center;
+}
+.sv-plan__total[hidden] { display: none; }
+
+/* ── Ошибки валидации ── */
+.sv-modal__form .is-invalid { border-color: #d64545 !important; }
+.sv-field-error { margin: 0; font-size: 13px; font-weight: 700; color: #c0392b; }
+.sv-plan.is-invalid { border-color: #d64545; }
+
+/* ── Видео с наведением ── */
+.sv-video__player { cursor: pointer; }
+.sv-video__player:hover { filter: brightness(1.05); transition: filter .3s ease; }
+
+
+/* ══════════ МОБИЛЬНАЯ ВЕРСИЯ ══════════ */
+
+/* ── Бургер: на десктопе скрыт ── */
+.sv-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 46px;
+  height: 46px;
+  padding: 12px 10px;
+  border: 1px solid #fff;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  flex: none;
+}
+.sv-burger span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+  transition: transform .25s ease, opacity .25s ease;
+}
+.sv-burger:hover { background: rgba(255, 232, 172, .2); }
+
+@media (max-width: 800px) {
+  /* ── Шапка: бургер вместо ссылок ── */
+  .sv-nav { position: relative; padding: 14px 0; }
+  .sv-burger { display: flex; }
+  .sv-nav--open .sv-burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .sv-nav--open .sv-burger span:nth-child(2) { opacity: 0; }
+  .sv-nav--open .sv-burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .sv-nav__links {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 40;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 16px;
+    border-radius: 16px;
+    background: rgba(12, 24, 44, .97);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .4);
+  }
+  .sv-nav--open .sv-nav__links { display: flex; }
+  .sv-nav__links a {
+    display: block;
+    padding: 14px 4px;
+    font-size: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+  }
+  .sv-nav__links a:last-child { border-bottom: none; }
+  .sv-nav__links a:active { color: var(--sv-gold); }
+
+  /* ── Главный экран ── */
+  .sv-hero { padding-bottom: 24px; }
+  .soundvoice_span { font-size: clamp(46px, 15vw, 90px); }
+  .sv-btn { min-height: 58px; border-radius: 12px; }
+  .sv-btn::before { inset: 6px; }
+
+  /* ── Бегущая строка ── */
+  .sv-ticker { padding: 12px 0; font-size: 15px; }
+  .sv-ticker__track { animation-duration: 18s; }
+  .sv-ticker__track span { margin-right: 24px; }
+  .sv-ticker__track img { width: 26px; height: 26px; }
+
+  /* ── Карточки-цели ── */
+  .sv-card { flex: 0 0 82vw; height: 380px; }
+  .sv-card__text { font-size: 18px; }
+  .sv-goals .sv-title { margin-left: 0; }
+
+  /* ── Караоке ── */
+  .sv-adv__box { padding: 18px 16px 195px; }
+  .sv-player { width: calc(100% - 28px); }
+  .sv-player__btn { width: 60px; height: 60px; }
+  .sv-line.is-active { outline-offset: 6px; }
+
+  /* ── Педагог ── */
+  .sv-panel { padding: 20px; border-radius: 24px; }
+  .sv-panel__name { font-size: clamp(30px, 8vw, 44px); left: 24px; bottom: 24px; right: 24px; }
+  .sv-panel--list { padding: 24px; gap: 20px; }
+  .sv-panel--list ul { margin-top: 70px; gap: 18px; }
+  .sv-panel--list li { font-size: clamp(20px, 5.5vw, 28px); }
+
+  /* ── Шаги первого занятия ── */
+  .sv-step { min-height: 220px; border-radius: 24px; }
+
+  /* ── Отзывы ── */
+  .sv-review { min-height: 200px; padding: 20px; border-radius: 24px; font-size: 17px; }
+
+  /* ── Цены ── */
+  .sv-price-card { padding: 28px 20px; border-radius: 24px; font-size: 18px; }
+  .sv-price-card__icon { width: 56px; top: 30px; right: 20px; }
+  .sv-price-row { flex-wrap: wrap; }
+  .sv-price-card--cream .sv-price-row { max-width: 100%; }
+  .sv-pill { min-width: 0; white-space: normal; flex: 1 1 auto; }
+
+  /* ── Фильтр цен ── */
+  .sv-filter { gap: 8px; margin-top: 18px; }
+  .sv-filter__chip { padding: 8px 14px; font-size: 14px; }
+
+  /* ── Видео: одна колонка ── */
+  .sv-videos__grid { gap: 20px; padding: 24px 4%; }
+  .sv-video { flex: 1 1 100%; max-width: 100%; }
+
+  /* ── Модалка ── */
+  .sv-modal { padding: 10px; align-items: flex-end; }
+  .sv-modal__card {
+    width: 100%;
+    max-height: 92vh;
+    padding: 24px 18px 20px;
+    border-radius: 24px 24px 0 0;
+  }
+  .sv-modal__title { font-size: 28px; }
+
+  /* ── Футер ── */
+  .sv-footer__nav { font-size: 16px; gap: 4px 16px; }
+  .sv-footer__project { position: static; }
+}
+
+/* ── Совсем маленькие экраны (телефоны до 380 px) ── */
+@media (max-width: 380px) {
+  .sv-nav__links a { font-size: 16px; }
+  .sv-card { flex: 0 0 88vw; height: 340px; }
+  .sv-pill { padding: 9px 12px; }
+}
+
+/* ── Слайдер карточек и видео (мобильная версия) ── */
+.sv-dots { display: none; }
+
+@media (max-width: 800px) {
+  /* видео: горизонтальная лента со свайпом */
+  .sv-videos__grid {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 24px 16px 8px;
+  }
+  .sv-videos__grid::-webkit-scrollbar { display: none; }
+  .sv-video {
+    flex: 0 0 78vw;
+    max-width: 78vw;
+    scroll-snap-align: center;
+  }
+
+  /* карточки: привязка к центру слайда */
+  .sv-card {
+    scroll-snap-align: center;
+  }
+  .sv-cards {
+    padding-inline: 4vw;
+    scroll-padding-inline: 4vw;
+  }
+
+  /* точки-переключатели */
+  .sv-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .sv-dots__dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .35);
+    cursor: pointer;
+    transition: background .25s ease, transform .25s ease;
+  }
+  .sv-dots__dot:hover { background: rgba(255, 255, 255, .6); }
+  .sv-dots__dot.is-active {
+    background: var(--sv-gold);
+    transform: scale(1.3);
+  }
+}
+
+/* ── Слайдеры: педагог, шаги, отзывы, цены (мобильная версия) ── */
+@media (max-width: 800px) {
+  .sv-teacher__grid,
+  .sv-first__grid,
+  .sv-reviews__grid,
+  .sv-prices__grid {
+    display: flex;              /* сетка превращается в горизонтальную ленту */
+    overflow-x: auto;
+    gap: 16px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 8px 4vw;
+    scroll-padding-inline: 4vw;
+  }
+  .sv-teacher__grid::-webkit-scrollbar,
+  .sv-first__grid::-webkit-scrollbar,
+  .sv-reviews__grid::-webkit-scrollbar,
+  .sv-prices__grid::-webkit-scrollbar { display: none; }
+
+  .sv-panel,
+  .sv-step,
+  .sv-review,
+  .sv-price-card {
+    flex: 0 0 84vw;             /* каждый слайд — 84% ширины экрана */
+    max-width: 84vw;
+    scroll-snap-align: center;  /* примагничивается к центру, как в сторис */
+  }
+}
