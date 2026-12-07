@@ -1,6 +1,20 @@
 /* script.js — интерактив сайта SoundVoice */
 (function () {
   "use strict";
+  
+/* Адрес формы Formspree — замени XXXXXXXX на свой код формы */
+var FORMSPREE_URL = "https://formspree.io/f/mdezorke";
+
+/* Отправка данных формы на Formspree */
+function sendToFormspree(form) {
+  return fetch(FORMSPREE_URL, {
+    method: "POST",
+    body: new FormData(form),
+    headers: { "Accept": "application/json" }
+  }).then(function (res) {
+    if (!res.ok) throw new Error("send error");
+  });
+}
 
   /* 1. Плавная прокрутка по ссылкам меню и футера */
   document.querySelectorAll('a[href^="#"]').forEach(function (link) {
@@ -161,10 +175,28 @@
 
         if (!ok) return; /* отправка блокируется, пока есть ошибки */
 
-        formLesson.hidden = true;
-        formPlan.hidden = true;
-        done.hidden = false;
-        setTimeout(closeModal, 2500);
+        /* блокируем кнопку на время отправки */
+        var btn = form.querySelector("button[type=submit]");
+        var oldText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Отправляем...";
+
+        sendToFormspree(form)
+          .then(function () {
+            formLesson.hidden = true;
+            formPlan.hidden = true;
+            done.hidden = false;
+            setTimeout(closeModal, 2500);
+          })
+          .catch(function () {
+            btn.disabled = false;
+            btn.textContent = oldText;
+            var err = document.createElement("p");
+            err.className = "sv-field-error";
+            err.textContent = "Не удалось отправить. Попробуйте ещё раз.";
+            form.appendChild(err);
+            setTimeout(function () { if (err.parentNode) err.remove(); }, 4000);
+          });
       });
     }
     handleSubmit(formLesson);
