@@ -1107,11 +1107,11 @@ body::after {
   .sv-prices__grid {
     display: flex;              /* сетка превращается в горизонтальную ленту */
     overflow-x: auto;
-    gap: 16px;
+    gap: 16vw;                  /* щель шире экрана — соседние слайды не выглядывают */
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
-    padding: 8px 4vw;
-    scroll-padding-inline: 4vw;
+    padding: 0;                 /* убрали боковые отступы ленты */
+    scroll-padding-inline: 8vw; /* центрируем слайд с равными полями по бокам */
   }
   .sv-teacher__grid::-webkit-scrollbar,
   .sv-first__grid::-webkit-scrollbar,
