@@ -1127,3 +1127,14 @@ body::after {
     scroll-snap-align: center;  /* примагничивается к центру, как в сторис */
   }
 }
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="32" fill="#101d35"/>
+  <g fill="#ffe8ac">
+    <circle cx="38" cy="21" r="8"/>
+    <path d="M45 19 L54 21 L45 24 Z"/>
+    <path d="M38 27 C30 27 22 32 13 29 L17 41 C23 47 32 49 38 46 C44 44 47 37 45 30 Z"/>
+  </g>
+  <circle cx="40.5" cy="19" r="1.6" fill="#101d35"/>
+  <path d="M30 47 L30 55 M35 46 L35 55" stroke="#ffe8ac" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+</svg>
